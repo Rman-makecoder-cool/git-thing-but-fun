@@ -13,7 +13,8 @@ mp.onButtonEvent(mp.MultiplayerButton.A, ControllerButtonEvent.Pressed, function
     }
 })
 info.onLifeZero(function () {
-    game.reset()
+    game.setGameOverPlayable(false, music.melodyPlayable(music.zapped), true)
+    game.gameOver(false)
 })
 controller.player2.onEvent(ControllerEvent.Connected, function () {
 	
@@ -41,6 +42,8 @@ let mySprite2 = sprites.create(img`
     `, SpriteKind.Player)
 game.setGameOverMessage(true, ":)")
 game.setGameOverMessage(false, ":)")
+game.setGameOverEffect(true, effects.blizzard)
+game.setGameOverEffect(false, effects.melt)
 controller.player2.moveSprite(mySprite2)
 let mySprite = sprites.create(img`
     . . . . . 3 3 3 . . . . . . . . 
